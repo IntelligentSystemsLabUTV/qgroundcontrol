@@ -11,13 +11,33 @@ TransectStyleMapVisuals {
     polygonInteractive:     true
     showTransectPairArrows: false   // The path is a single transect with many points
 
+    property var _mapViews: []
+
+    // A MapItemView goes in the map with addMapItemView, not addMapItem
+    function _addMapView(component) {
+        const view = fieldObjMgr.createObject(component, map)
+        map.addMapItemView(view)
+        _mapViews.push(view)
+    }
+
     Component.onCompleted: {
         fieldObjMgr.createObject(referenceEdgeComponent, map, true /* parentObjectIsMap */)
-        // A MapItemView goes in the map with addMapItemView, not addMapItem
-        map.addMapItemView(fieldObjMgr.createObject(cropRowsComponent, map))
-        map.addMapItemView(fieldObjMgr.createObject(shortRunInsComponent, map))
+        _addMapView(cropRowsComponent)
+        _addMapView(shortRunInsComponent)
     }
-    Component.onDestruction: fieldObjMgr.destroyObjects()
+    Component.onDestruction: {
+        // The map keeps raw pointers to its views and uses them when it is destroyed: a view destroyed without
+        // removing it first crashes the application on exit
+        if (map) {
+            for (const view of _mapViews) {
+                if (view) {
+                    map.removeMapItemView(view)
+                }
+            }
+        }
+        _mapViews = []
+        fieldObjMgr.destroyObjects()
+    }
 
     QGCDynamicObjectManager {
         id: fieldObjMgr
