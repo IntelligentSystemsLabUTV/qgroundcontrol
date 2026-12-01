@@ -14,7 +14,9 @@ Item {
 
     property bool showIndicator:    _activeJoystick
     property var  _activeJoystick:  joystickManager.activeJoystick
-    property bool _driving:         globals.activeVehicle && joystickManager.activeJoystickEnabledForActiveVehicle
+    property var  _jobStatus:       globals.roverJobStatusFlyView
+    property bool _manual:          _jobStatus ? _jobStatus.state === MedeaRoverJobStatus.Manual : false
+    property bool _driving:         globals.activeVehicle && _manual && joystickManager.activeJoystickEnabledForActiveVehicle
 
     QGCPalette { id: qgcPal }
 

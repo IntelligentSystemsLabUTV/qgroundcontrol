@@ -152,8 +152,13 @@ torna a 2 a ogni avvio, e la pagina Joystick non mostra più la scelta del modo)
 destro avanti/indietro, sinistro sterzo. Il bridge ignora il 20% centrale della corsa degli stick (`manual.deadzone`),
 perché a stick lasciato i gamepad non tornano esattamente a zero (lo stick sinistro del PS4 di prova resta al 16%
 circa per un paio di secondi). Se si stacca il controller con la pagina di calibrazione aperta QGroundControl non si chiude più (prima
-andava in crash). La calibrazione si salva per quel modello di controller;
-alla fine QGroundControl propone di abilitarlo: non serve (lo abilita il pannello solo durante la guida manuale).
+andava in crash). La calibrazione si salva per quel modello di controller.
+
+**Il controller si accende solo all'inizio della guida manuale** (`RoverManualDrivePanel`). Fuori dalla guida manuale
+viene spento, chiunque lo abbia acceso: anche i pulsanti con un'azione assegnata non mandano nulla. Con il rover
+collegato la pagina Joystick non mostra la casella *Attiva* e, finita la calibrazione, non propone di attivarlo. L'icona
+in alto dice *Guida il rover: Sì* solo in guida manuale. In *Pulsanti* lasciare tutto su *Nessuna azione*: **durante la
+guida manuale le azioni assegnate funzionano**. L1 e R1 devono essere i pulsanti 9 e 10.
 
 **Prova di un controller** (PC, repository `medea_hmi`, simulatore):
 

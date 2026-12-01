@@ -22,6 +22,36 @@ Guide d'uso: [guida per l'operatore](guida-operatore.md), [guida per il tecnico]
 
 ---
 
+## 2026-12-01
+
+### Guida manuale: il controller è attivo solo in guida manuale
+
+**Perché.** Nella prima prova sul rover, dopo la calibrazione, il controller è rimasto attivo fuori dalla guida manuale:
+il pannello lo spegneva solo quando la modalità cambiava, e la casella *Attiva* e la finestra dopo la calibrazione
+potevano riaccenderlo. Il bridge ignora gli stick fuori dalla guida manuale, ma un pulsante con un'azione assegnata
+avrebbe potuto mandare un comando. La barra scriveva *Sì (guida manuale)* guardando solo l'impostazione.
+
+**Cosa.** `RoverManualDrivePanel` accende il controller solo quando comincia la guida manuale e, fuori da quella, lo
+spegne chiunque lo abbia acceso. Non lo riaccende mai da solo: né mentre la guida manuale sta finendo, né se lo spegne
+QGroundControl (per esempio perché non è calibrato). `RoverJoystickIndicator` guarda anche la modalità. Con il rover
+collegato `JoystickComponent` nasconde *Attiva* e non propone di attivare il controller. Per gli altri veicoli non
+cambia nulla.
+
+### Nessun crash alla chiusura dopo aver tolto un Lavoro in campo
+
+**Perché.** Sul portatile del rover il programma è andato in crash alla chiusura. La mappa di Qt conserva puntatori
+semplici alle viste aggiunte con `addMapItemView` e li usa quando viene distrutta: `FieldWorkMapVisual` distruggeva le
+sue due viste senza toglierle dalla mappa.
+
+**Cosa.** `FieldWorkMapVisual` toglie le viste con `removeMapItemView` prima di distruggerle.
+
+### Sempre in italiano
+
+**Perché.** Sul portatile, con il sistema in inglese, anche la dashboard era in inglese.
+
+**Cosa.** `AppSettings::defaultLanguage()` è l'italiano, qualunque sia la lingua del computer (l'inglese nei test). Non
+c'è più la voce *Sistema*; una lingua scelta a mano resta. I nomi sulla mappa seguono ancora la lingua del computer.
+
 ## 2026-11-18
 
 ### Lavoro in campo: voltate e rientro oltre la fine delle file sotto le ruote

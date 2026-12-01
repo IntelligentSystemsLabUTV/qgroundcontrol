@@ -10,8 +10,10 @@ avviarlo e seguirlo. Non servono conoscenze di informatica o di ROS.
 ## Prima di tutto: la sicurezza
 
 - **La dashboard non è l'arresto di emergenza.** In caso di pericolo premi il **fungo di emergenza**
-  sul rover: toglie corrente ai motori senza passare dal WiFi. Il pulsante **FERMA** della dashboard
-  ferma il rover, ma il comando viaggia sulla rete e potrebbe arrivare in ritardo.
+  sul rover, che agisce sui motori senza passare dal WiFi. **Il fungo non spegne il resto del rover e va provato
+  prima dell'uso** (al 01/12/2026 non è ancora stato verificato): chiedi al tecnico come togliere corrente. Il
+  pulsante **FERMA** della dashboard chiede al rover di fermarsi, ma il comando viaggia sulla rete e potrebbe
+  arrivare in ritardo.
 - Prima di avviare un lavoro controlla che nell'area non ci siano persone o animali, che il rover sia
   in vista e che la batteria sia carica.
 
@@ -252,7 +254,13 @@ Se il rover non può eseguire un comando, in alto compare un riquadro giallo con
 *Avvia lavoro: nessun lavoro caricato*. Toccalo per chiuderlo.
 
 **FERMA** agisce subito, senza conferma, ed è l'unico modo di fermare il rover dalla dashboard: non fa
-mai perdere il lavoro. **Non è l'arresto di emergenza**: in caso di pericolo premi il fungo sul rover.
+mai perdere il lavoro. Premuto mentre un lavoro si sta avviando, annulla l'avvio. **Non è l'arresto di emergenza**: in
+caso di pericolo premi il fungo sul rover.
+
+Se compare *FERMA: il rover non ha ancora risposto, la richiesta si ripete*, **il rover potrebbe essere ancora in
+movimento**: premi il fungo. La dashboard continua a chiedere l'arresto, mostra *In pausa* solo dopo la risposta del
+rover e fino ad allora non lo fa ripartire (*il rover non ha ancora risposto alla richiesta di arresto*). **Controlla
+sempre a vista che le ruote siano ferme**: la risposta dice solo che il rover ha ricevuto la richiesta.
 
 ### Guida manuale con il joystick
 
@@ -266,13 +274,15 @@ la bussola, il pulsante **Guida con il joystick**.
    si trova il rover: i punti che hai già passato guidando a mano non vengono rifatti. Se a mano hai portato il
    rover alla fine del lavoro (o alla base durante un rientro), il lavoro è concluso e il rover resta fermo.
 
-Fuori dalla guida manuale toccare il controller non fa nulla.
+Fuori dalla guida manuale toccare il controller non fa nulla. **All'inizio della guida manuale lo sterzo può muoversi
+da solo verso il centro, anche senza L1 e R1**: nessuno deve essere vicino alle ruote.
 
 ### Se la dashboard si scollega
 
-Se il computer perde il collegamento con il rover (WiFi, programma chiuso) per più di 3 secondi, **il rover si
-ferma** e spegne i motori: il lavoro resta in pausa. Quando il collegamento torna compare l'avviso con l'ora in cui si
-è fermato; il rover **non riparte da solo**: premi **Riprendi**.
+Se il computer perde il collegamento con il rover (WiFi, programma chiuso) per più di 3 secondi, il rover riceve la
+richiesta di fermarsi e spegnere i motori, ripetuta finché risponde. Quando il collegamento torna compare l'avviso con
+l'ora della richiesta: **non è la conferma che le ruote siano ferme, guarda il rover**. Dopo la risposta lo stato è
+*In pausa*; il rover **non riparte da solo**: premi **Riprendi**.
 
 ### Avvisi
 

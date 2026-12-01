@@ -31,6 +31,8 @@ Rectangle {
     property bool   _canEnter:          _state === MedeaRoverJobStatus.Ready || _state === MedeaRoverJobStatus.Working
                                         || _state === MedeaRoverJobStatus.Paused || _state === MedeaRoverJobStatus.Returning
     property bool   _canShow:           _manual || _canEnter
+    property bool   _roverJobUI:        _guidedController.roverJobUI
+    property bool   _joystickEnabled:   joystickManager.activeJoystickEnabledForActiveVehicle
     property real   _forward:           0   // -1..1 from the joystick, while driving
     property real   _turn:              0   // -1..1, positive = right
     property real   _margins:           ScreenTools.defaultFontPixelWidth
@@ -61,9 +63,27 @@ Rectangle {
         _setMode(_modeReady)
     }
 
-    // The joystick goes to the rover only in manual driving, whatever happened (rover fault, link lost, other GCS)
-    on_ManualChanged: joystickManager.activeJoystickEnabledForActiveVehicle = _manual && _gamepad
+    // The joystick goes to the rover only in manual driving, whatever happened (rover fault, link lost, other GCS).
+    // It is switched on only here, when manual driving begins: never again afterwards, neither while it is ending
+    // (_leave) nor when QGroundControl itself switches it off (not calibrated)
+    on_ManualChanged: {
+        if (_roverJobUI) {
+            joystickManager.activeJoystickEnabledForActiveVehicle = _manual && _gamepad
+        }
+    }
     on_GamepadChanged: if (!_gamepad && _manual) _leave()
+
+    // Outside manual driving it is switched off whoever enabled it: its buttons may have actions. Other vehicles keep
+    // the choice of the user
+    function _disableOutsideManual() {
+        if (_roverJobUI && _joystickEnabled && !_manual) {
+            joystickManager.activeJoystickEnabledForActiveVehicle = false
+        }
+    }
+
+    on_JoystickEnabledChanged:  _disableOutsideManual()
+    on_RoverJobUIChanged:       _disableOutsideManual()
+    Component.onCompleted:      _disableOutsideManual()
 
     Connections {
         target:     control._joystick

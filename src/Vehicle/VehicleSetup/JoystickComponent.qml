@@ -24,6 +24,8 @@ SetupPage {
             property var activeVehicle: QGroundControl.multiVehicleManager.activeVehicle
             property var activeJoystick: joystickManager.activeJoystick
             property bool activeJoystickCalibrated: activeJoystick ? activeJoystick.settings.calibrated.rawValue : false
+            // MEDEA rover: only RoverManualDrivePanel enables the joystick, while the rover is in manual driving
+            property bool medeaRover: activeVehicle ? activeVehicle.rover && activeVehicle.genericFirmware : false
 
             RowLayout {
                 spacing: ScreenTools.defaultFontPixelWidth
@@ -68,6 +70,7 @@ SetupPage {
                     text: qsTr("Enable")
                     checked: joystickManager.activeJoystickEnabledForActiveVehicle
                     enabled: activeJoystickCalibrated
+                    visible: !root.medeaRover
 
                     onClicked: joystickManager.activeJoystickEnabledForActiveVehicle = checked
                 }
@@ -121,7 +124,7 @@ SetupPage {
                         target: controller
 
                         function onCalibrationCompleted() {
-                            if (joystickManager.activeJoystickEnabledForActiveVehicle) {
+                            if (root.medeaRover || joystickManager.activeJoystickEnabledForActiveVehicle) {
                                 return;
                             }
                             QGroundControl.showMessageDialog(
