@@ -156,6 +156,10 @@ void QGCCorePlugin::adjustSettingMetaData(const QString &settingsGroup, FactMeta
             metaData.setRawDefaultValue(outdoorPalette);
             return;
         }
+        else if (metaData.name() == AppSettings::qLocaleLanguageName) {
+            metaData.setRawDefaultValue(AppSettings::defaultLanguage());
+            return;
+        }
 #ifndef Q_OS_ANDROID
         else if (metaData.name() == AppSettings::androidDontSaveToSDCardName) {
             userVisible = false;

@@ -30,10 +30,10 @@ QList<QLocale::Language> AppSettings::_rgReleaseLanguages = {
 QList<QLocale::Language> AppSettings::_rgPartialLanguages = {};
 
 AppSettings::LanguageInfo_t AppSettings::_rgLanguageInfo[] = {
-    { QLocale::AnyLanguage,     "System" },                     // Must be first
+    // MEDEA HMI: no "System" entry, the operators always get Italian whatever the language of the computer
+    { QLocale::Italian,         "Italiano (Italian)" },
     { QLocale::English,         "English" },
     { QLocale::French,          "Français (French)" },
-    { QLocale::Italian,         "Italiano (Italian)" },
     { QLocale::Spanish,         "Español (Spanish)" },
 };
 
@@ -214,10 +214,6 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
         QStringList     rgEnumStrings;
         QVariantList    rgEnumValues;
 
-        // System is always an available selection
-        rgEnumStrings.append(_rgLanguageInfo[0].languageName);
-        rgEnumValues.append(_rgLanguageInfo[0].languageId);
-
         for (const auto& languageInfo: _rgLanguageInfo) {
             if (_rgReleaseLanguages.contains(languageInfo.languageId)) {
                 rgEnumStrings.append(languageInfo.languageName);
@@ -242,10 +238,15 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
         metaData->setEnumInfo(rgEnumStrings, rgEnumValues);
 
         if (_qLocaleLanguageFact->enumIndex() == -1) {
-            _qLocaleLanguageFact->setRawValue(QLocale::AnyLanguage);
+            _qLocaleLanguageFact->setRawValue(defaultLanguage());
         }
     }
     return _qLocaleLanguageFact;
+}
+
+QLocale::Language AppSettings::defaultLanguage()
+{
+    return QGC::runningUnitTests() ? QLocale::English : QLocale::Italian;
 }
 
 void AppSettings::_qLocaleLanguageChanged()
@@ -388,7 +389,8 @@ QLocale::Language AppSettings::_qLocaleLanguageEarlyAccess(void)
     }
 #endif
 
-    localeLanguage = QLocale::AnyLanguage;
+    // Nothing stored yet, or a language no longer offered (such as the old "System")
+    localeLanguage = defaultLanguage();
     settings.setValue(qLocaleLanguageName, localeLanguage);
 
     return localeLanguage;

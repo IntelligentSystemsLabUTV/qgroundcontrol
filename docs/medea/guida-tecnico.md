@@ -37,8 +37,8 @@ In modalità avanzata tornano:
 
 ## Prima installazione di una postazione
 
-1. **Lingua:** il valore predefinito è *Sistema*: su un computer in italiano l'interfaccia è già in
-   italiano. Altrimenti *Impostazioni → Generali → Lingua → Italiano* e riavvia.
+1. **Lingua:** l'interfaccia è sempre in italiano, qualunque sia la lingua del computer. Per usarne
+   un'altra: *Impostazioni → Generali → Lingua*, poi riavvia.
 2. **Collegamento con il rover:** il programma ascolta i veicoli MAVLink su UDP (porta 14550) e si
    collega da solo. La connessione automatica a Pixhawk, radio SiK e LibrePilot è disattivata. I dati
    del rover arrivano dal [bridge](#collegamento-con-il-rover-bridge), che gira sulla Jetson del rover e manda

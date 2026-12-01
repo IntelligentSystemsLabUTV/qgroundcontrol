@@ -118,6 +118,10 @@ public:
     static constexpr const char* mavlinkActionsDirectory =  QT_TRANSLATE_NOOP("AppSettings", "MavlinkActions");
     static constexpr const char* settingsDirectory =        QT_TRANSLATE_NOOP("AppSettings", "Settings");
 
+    /// MEDEA HMI: Italian whatever the language of the computer. English in the unit tests, which compare the
+    /// untranslated strings.
+    static QLocale::Language defaultLanguage();
+
 signals:
     void savePathsChanged();
 
